@@ -1,0 +1,47 @@
+name: eBay-CJ Telegram Order Sync
+
+on:
+  schedule:
+    # Her 15 dakikada bir calisir (public repoda ucretsiz)
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ebay-cj-telegram-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run order sync bot
+        env:
+          DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+          ALLOW_CJ_ORDER_SUBMIT: ${{ vars.ALLOW_CJ_ORDER_SUBMIT || 'false' }}
+          EBAY_ENV: ${{ vars.EBAY_ENV || 'production' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          EBAY_REFRESH_TOKEN: ${{ secrets.EBAY_REFRESH_TOKEN }}
+          CJ_API_KEY: ${{ secrets.CJ_API_KEY }}
+          STATE_GIST_ID: ${{ secrets.STATE_GIST_ID }}
+          STATE_GIST_TOKEN: ${{ secrets.STATE_GIST_TOKEN }}
+        run: python -m src.bot
