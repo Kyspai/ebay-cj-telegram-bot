@@ -58,10 +58,10 @@ class StateStore:
             raw = files.get(GIST_FILENAME, {}).get("content", "")
             if not raw.strip():
                 return _empty_state()
-            return {**_empty_state(), **json.loads(raw)}
+            return {**_empty_state(), **json.loads(raw.lstrip("\ufeff"))}
 
         if self.local_path.exists():
-            raw = self.local_path.read_text(encoding="utf-8")
+            raw = self.local_path.read_text(encoding="utf-8-sig")
             if raw.strip():
                 return {**_empty_state(), **json.loads(raw)}
         return _empty_state()
