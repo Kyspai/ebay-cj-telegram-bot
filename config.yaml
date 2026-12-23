@@ -1,0 +1,55 @@
+# eBay -> CJdropshipping SKU eslestirme ve fiyat tavan ayarlari
+# Bu dosyada gizli anahtar veya musteri verisi YOKTUR; public repoda guvenle durabilir.
+
+defaults:
+  # Tahmini eBay kesintisi (kâr hesabi icin)
+  ebay_fee_rate: 0.14
+  # Tahmini Payoneer cevrim/cekme payi (USD)
+  payoneer_fee_usd: 1.00
+  # Maksimum kabul edilebilir urun+kargo orani veya sabit limit
+  default_shipping_country: "US"
+  # CJ siparislerinde otomatik bakiye odemesi yapilsin mi?
+  # Guvenlik icin ilk basta false birakin (siparis CJ'ye olusur, odeme onayi panelden yapilir).
+  cj_auto_pay: false
+
+products:
+  # #1 Kazanan: 6'li Bavul / Seyahat Organizer Seti (Gri)
+  "PACKING-CUBE-6-GRAY":
+    name: "6-Piece Travel Packing Cubes (Gray)"
+    cj_sku: "CJNS110086916PK"
+    # CJ Open API createOrderV2 icin variantId (vid) degerini CJ panelinden/API'den doldurun
+    cj_vid: ""
+    bundle_qty: 1
+    preferred_logistic: "LuWei Ordinary US"
+    max_total_cost_usd: 13.50
+    min_profit_usd: 4.50
+
+  # #1 Alternatif: 6'li Bavul / Seyahat Organizer Seti (Pembe)
+  "PACKING-CUBE-6-PINK":
+    name: "6-Piece Travel Packing Cubes (Pink)"
+    cj_sku: "CJNS110086913MN"
+    cj_vid: ""
+    bundle_qty: 1
+    preferred_logistic: "LuWei Ordinary US"
+    max_total_cost_usd: 13.50
+    min_profit_usd: 4.50
+
+  # #2 Kazanan: Kuyruklu Akilli Kedi Topu (2'li Set)
+  "CAT-BALL-2PACK-GRAY":
+    name: "2-Pack Interactive Rolling Cat Ball (Gray)"
+    cj_sku: "CJMY212708203CX"
+    cj_vid: ""
+    bundle_qty: 2
+    preferred_logistic: "CJPacket Super Pure Electricity"
+    max_total_cost_usd: 10.50
+    min_profit_usd: 4.50
+
+  # #3 Opsiyonel: LED Ekranli Tiftik Temizleyici (Yedek Bicak Setiyle)
+  "LINT-REMOVER-BEIGE":
+    name: "USB Rechargeable LED Lint Remover (Beige)"
+    cj_sku: "CJYD192666301AZ"
+    cj_vid: ""
+    bundle_qty: 1
+    preferred_logistic: "CJPacket SP Sensitive"
+    max_total_cost_usd: 14.50
+    min_profit_usd: 4.50
