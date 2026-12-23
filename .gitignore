@@ -1,0 +1,19 @@
+# Secrets & local env
+.env
+.env.*
+
+# Runtime state (NEVER commit customer/order state to a public repo)
+state.json
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
