@@ -17,8 +17,7 @@ products:
   "PACKING-CUBE-6-GRAY":
     name: "6-Piece Travel Packing Cubes (Gray)"
     cj_sku: "CJNS110086916PK"
-    # CJ Open API createOrderV2 icin variantId (vid) degerini CJ panelinden/API'den doldurun
-    cj_vid: ""
+    cj_vid: "2612230445251612100"
     bundle_qty: 1
     preferred_logistic: "LuWei Ordinary US"
     max_total_cost_usd: 13.50
@@ -28,7 +27,7 @@ products:
   "PACKING-CUBE-6-PINK":
     name: "6-Piece Travel Packing Cubes (Pink)"
     cj_sku: "CJNS110086913MN"
-    cj_vid: ""
+    cj_vid: "2507180719041606000"
     bundle_qty: 1
     preferred_logistic: "LuWei Ordinary US"
     max_total_cost_usd: 13.50
@@ -38,7 +37,7 @@ products:
   "CAT-BALL-2PACK-GRAY":
     name: "2-Pack Interactive Rolling Cat Ball (Gray)"
     cj_sku: "CJMY212708203CX"
-    cj_vid: ""
+    cj_vid: "2409030737241626800"
     bundle_qty: 2
     preferred_logistic: "CJPacket Super Pure Electricity"
     max_total_cost_usd: 10.50
@@ -48,7 +47,7 @@ products:
   "LINT-REMOVER-BEIGE":
     name: "USB Rechargeable LED Lint Remover (Beige)"
     cj_sku: "CJYD192666301AZ"
-    cj_vid: ""
+    cj_vid: "1737785084066934784"
     bundle_qty: 1
     preferred_logistic: "CJPacket SP Sensitive"
     max_total_cost_usd: 14.50
