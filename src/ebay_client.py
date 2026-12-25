@@ -91,7 +91,8 @@ class EbayClient:
         resp = requests.get(
             f"{self.base_url}/sell/fulfillment/v1/order",
             headers=self._headers(),
-            params={"filter": "orderfulfillmentstatus:{NOT_STARTED}", "limit": 25},
+            # eBay sadece {NOT_STARTED|IN_PROGRESS} veya {FULFILLED|IN_PROGRESS} kombinasyonlarini kabul eder
+            params={"filter": "orderfulfillmentstatus:{NOT_STARTED|IN_PROGRESS}", "limit": 25},
             timeout=25,
         )
         resp.raise_for_status()
