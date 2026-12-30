@@ -113,6 +113,7 @@ def _check_new_orders(
     defaults = cfg.get("defaults", {})
     products = cfg.get("products", {})
     fee_rate = float(defaults.get("ebay_fee_rate", 0.14))
+    promoted_ad_rate = float(defaults.get("promoted_ad_rate", 0.0))
     payoneer_fee = float(defaults.get("payoneer_fee_usd", 1.0))
 
     for order in ebay_orders:
@@ -154,7 +155,8 @@ def _check_new_orders(
 
         sale_total = float(order["orderTotalUsd"])
         ebay_fee = round(sale_total * fee_rate, 2)
-        net_profit = round(sale_total - ebay_fee - payoneer_fee - estimate["total_usd"], 2)
+        ad_fee = round(sale_total * promoted_ad_rate, 2)
+        net_profit = round(sale_total - ebay_fee - ad_fee - payoneer_fee - estimate["total_usd"], 2)
 
         warnings = []
         if estimate["total_usd"] > max_cost:
@@ -167,6 +169,7 @@ def _check_new_orders(
         warn_block = ("\n⚠️ " + "\n⚠️ ".join(warnings)) if warnings else ""
         # NOT: Public repoda gizlilik icin alici adi/adresi Telegram mesajina kisa ulke/eyalet olarak yazilir.
         state_code = order["shippingAddress"].get("stateOrProvince", "")
+        ad_line = f" (PLS %{promoted_ad_rate * 100:.0f}: ${ad_fee:.2f})" if promoted_ad_rate > 0 else ""
         msg_text = (
             f"🛒 <b>Yeni eBay Siparişi</b>\n"
             f"Sipariş: <code>{mask_id(order_id)}</code> | Hedef: <b>{dest_country}-{state_code}</b>\n"
@@ -175,6 +178,7 @@ def _check_new_orders(
             f"💵 Satış: <b>${sale_total:.2f}</b>\n"
             f"📦 CJ Maliyet: <b>${estimate['total_usd']:.2f}</b> "
             f"(Ürün ${estimate['product_usd']:.2f} + Kargo ${estimate['shipping_usd']:.2f})\n"
+            f"💳 Kesintiler: eBay ${ebay_fee:.2f}{ad_line} + Payoneer ${payoneer_fee:.2f}\n"
             f"🚚 Hat: <code>{estimate['logistic_name']}</code>\n"
             f"📈 Tahmini Net Kâr: <b>${net_profit:.2f}</b>{warn_block}"
         )
@@ -209,6 +213,21 @@ def _sync_tracking(
         if not track:
             continue
 
+        # VTR korumasi: CJP... dahili numarasi veya bilinmeyen carrier ise eBay'e korlemesine yukleme
+        if track.get("is_internal") or track.get("carrier") == "OTHER":
+            if not info.get("last_mile_warned"):
+                info["last_mile_warned"] = True
+                info["internal_tracking"] = track["tracking_number"]
+                tg.send_notice(
+                    f"⚠️ <b>Tracking VTR Koruması</b> (<code>{mask_id(order_id)}</code>)\n"
+                    f"CJ dahili/tanınmayan takip no geldi: <code>{track['tracking_number']}</code> "
+                    f"(<code>{track.get('raw_carrier', 'UNKNOWN')}</code>)\n"
+                    f"eBay VTR metriğini bozmamak için otomatik yüklenmedi.\n"
+                    f"3–5 gün içinde <b>17TRACK / CJ</b>'de <code>USPS</code> son mil numarası çıkınca eBay'e onu gir."
+                )
+                print(f"[WARN] Dahili tracking engellendi (VTR korumasi): {mask_id(order_id)}")
+            continue
+
         ebay.upload_tracking(
             ebay_order_id=order_id,
             line_items=info.get("line_items", []),
@@ -217,12 +236,13 @@ def _sync_tracking(
         )
         info["status"] = "SHIPPED"
         info["tracking_number"] = track["tracking_number"]
+        info["carrier"] = track["carrier"]
         tg.send_notice(
             f"📬 <b>Takip No eBay'e Yüklendi</b>\n"
             f"Sipariş: <code>{mask_id(order_id)}</code>\n"
-            f"Tracking: <code>{track['tracking_number']}</code>"
+            f"Taşıyıcı: <b>{track['carrier']}</b> | Tracking: <code>{track['tracking_number']}</code>"
         )
-        print(f"[INFO] Tracking yuklendi: {mask_id(order_id)}")
+        print(f"[INFO] Tracking yuklendi: {mask_id(order_id)} ({track['carrier']})")
 
 
 def main() -> None:
