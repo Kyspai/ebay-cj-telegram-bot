@@ -4,6 +4,8 @@
 defaults:
   # Tahmini eBay kesintisi (kâr hesabi icin)
   ebay_fee_rate: 0.14
+  # Opsiyonel: eBay Promoted Listings Standard (satis basi komisyon, kullanmiyorsan 0.0 yap)
+  promoted_ad_rate: 0.03
   # Tahmini Payoneer cevrim/cekme payi (USD)
   payoneer_fee_usd: 1.00
   # Maksimum kabul edilebilir urun+kargo orani veya sabit limit
