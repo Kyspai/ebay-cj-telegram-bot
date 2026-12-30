@@ -6,6 +6,32 @@ import requests
 
 CJ_BASE_URL = "https://developers.cjdropshipping.com/api2.0/v1"
 
+# eBay VTR (Valid Tracking Rate) icin tasiyici adi eslestirmesi
+EBAY_CARRIER_MAP = {
+    "usps": "USPS",
+    "ups": "UPS",
+    "fedex": "FEDEX",
+    "dhl": "DHL",
+    "yunexpress": "YUNEXPRESS",
+    "yun express": "YUNEXPRESS",
+    "royal mail": "ROYAL_MAIL",
+    "canada post": "CANADA_POST",
+}
+
+
+def map_ebay_carrier(raw_carrier: str) -> str:
+    lower = raw_carrier.strip().lower()
+    for key, code in EBAY_CARRIER_MAP.items():
+        if key in lower:
+            return code
+    return "OTHER"
+
+
+def is_internal_cj_tracking(track_num: str) -> bool:
+    """CJ'in ilk urettigi CJP...YQ gibi dahili numaralar eBay'de VTR hatasi yaratabilir."""
+    t = track_num.strip().upper()
+    return t.startswith("CJP") or t.startswith("CJ")
+
 
 class CJClient:
     def __init__(self, api_key: str, dry_run: bool = True) -> None:
@@ -173,7 +199,12 @@ class CJClient:
         track_num = str(data.get("trackNumber") or "").strip()
         if not track_num:
             return None
+        raw_carrier = str(data.get("logisticName") or "").strip()
+        ebay_carrier = map_ebay_carrier(raw_carrier)
+        is_internal = is_internal_cj_tracking(track_num)
         return {
             "tracking_number": track_num,
-            "carrier": str(data.get("logisticName") or "OTHER").strip(),
+            "carrier": ebay_carrier,
+            "raw_carrier": raw_carrier or "UNKNOWN",
+            "is_internal": is_internal,
         }
