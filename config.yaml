@@ -45,7 +45,7 @@ products:
     max_total_cost_usd: 10.50
     min_profit_usd: 4.50
 
-  # #3 Opsiyonel: LED Ekranli Tiftik Temizleyici (Yedek Bicak Setiyle)
+  # #1 YENI KAR SAMPIYONU: LED Ekranli Tiftik Temizleyici (Bej, Standart)
   "LINT-REMOVER-BEIGE":
     name: "USB Rechargeable LED Lint Remover (Beige)"
     cj_sku: "CJYD192666301AZ"
@@ -53,4 +53,24 @@ products:
     bundle_qty: 1
     preferred_logistic: "CJPacket SP Sensitive"
     max_total_cost_usd: 14.50
-    min_profit_usd: 4.50
+    min_profit_usd: 5.00
+
+  # #1 Set Varyanti: LED Tiftik Temizleyici (Bej Set1 — toplam ~$13.45)
+  "LINT-REMOVER-BEIGE-SET":
+    name: "USB Rechargeable LED Lint Remover Set (Beige)"
+    cj_sku: "CJYD192666309IR"
+    cj_vid: "2611190322511632002"
+    bundle_qty: 1
+    preferred_logistic: "CJPacket SP Sensitive"
+    max_total_cost_usd: 15.50
+    min_profit_usd: 6.00
+
+  # #1 PLUS Varyanti: LED Tiftik Temizleyici PLUS (toplam ~$13.63)
+  "LINT-REMOVER-PLUS":
+    name: "USB Rechargeable LED Lint Remover PLUS Version"
+    cj_sku: "CJYD192666303CX"
+    cj_vid: "2409101035281627700"
+    bundle_qty: 1
+    preferred_logistic: "CJPacket SP Sensitive"
+    max_total_cost_usd: 15.50
+    min_profit_usd: 6.00
